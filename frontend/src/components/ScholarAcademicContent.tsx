@@ -22,12 +22,12 @@ const profileLinks = [
 const highlights = [
   { label: "Current", value: "ZJU BME" },
   { label: "GPA", value: "4.44 / 5.00" },
-  { label: "Focus", value: "BME x AI x Systems" },
+  { label: "Focus", value: "Biosignals x Foundation Models" },
 ];
 
 const aboutParagraphs = [
-  "I am an undergraduate student in Biomedical Engineering at Zhejiang University. My current work sits around physiological signals, medical AI, and systems engineering.",
-  "I am building toward foundation models for multi-channel biosignals, with an engineering bias toward reproducible data pipelines, baselines, and deployable research tools.",
+  "I am an undergraduate in Biomedical Engineering at Zhejiang University. My work sits around physiological signals, medical AI and systems engineering, and I currently do research in magnetic resonance and brain science with Prof. Xiaoyin Xu's group.",
+  "I am building toward foundation models for multi-channel biosignals, with an engineering bias toward reproducible data pipelines, baselines and deployable research tools.",
 ];
 
 const educationTimeline = [
@@ -35,7 +35,7 @@ const educationTimeline = [
     date: "2025.09 - Present",
     title: "Zhejiang University",
     org: "Biomedical Engineering and Instrument Science",
-    detail: "Biomedical Engineering, Class of 2025. GPA 4.44 / 5.00.",
+    detail: "Biomedical Engineering, enrolled 2025. GPA 4.44 / 5.00.",
     mark: "ZJU",
   },
   {
@@ -49,11 +49,27 @@ const educationTimeline = [
 
 const researchTimeline = [
   {
+    date: "2026.09 - Present",
+    title: "Magnetic Resonance and Brain Science",
+    org: "Prof. Xiaoyin Xu's group, Zhejiang University",
+    detail:
+      "Ongoing research in magnetic resonance imaging and brain science, extending my work on neural signals toward imaging-based brain research.",
+    mark: "MRI",
+  },
+  {
+    date: "2026.07",
+    title: "Quantitative Biology Summer Program",
+    org: "Peking University Center for Life Sciences",
+    detail:
+      "Lectures and lab courses on mathematical modeling of biological systems, dynamical analysis and high-throughput data processing; completed a cross-disciplinary group project using Python for biological data modeling and visualization.",
+    mark: "PKU",
+  },
+  {
     date: "2026.06 - Present",
     title: "NeuroFM",
     org: "Independent Research Project",
     detail:
-      "A self-supervised foundation model project for EEG, ECG, EMG and fNIRS signals, using masked autoencoding and Transformer encoders for transferable biosignal representations.",
+      "A self-supervised foundation model for EEG, ECG, EMG and fNIRS signals: masked-autoencoder pretraining with 1D patch embedding and Transformer encoders, then light fine-tuning for sleep staging, motor-imagery BCI decoding, seizure detection and arrhythmia classification.",
     mark: "NF",
   },
   {
@@ -61,7 +77,7 @@ const researchTimeline = [
     title: "Early Research Training in Computational Drug Design",
     org: "Prof. Tingjun Hou's group, Zhejiang University",
     detail:
-      "Worked with protein-ligand docking, molecular descriptors, graph neural network based virtual screening, and literature reproduction for drug-target interaction prediction.",
+      "Protein-ligand docking in Schrödinger Maestro (Glide SP/XP), including protein preparation, grid generation and binding-mode analysis; descriptor and graph-neural-network based virtual screening for lead optimization; reproduced literature on docking and drug-target interaction prediction.",
     mark: "CDD",
   },
 ];
@@ -70,63 +86,78 @@ const projectCards = [
   {
     title: "VitalPulse",
     subtitle: "Portable physiological signal monitoring",
-    text: "ESP32 and MAX30102 based heart-rate / SpO2 monitor with serial CSV, WiFi SSE dashboard, BLE GATT, 100 Hz sampling, filtering, peak detection and host-side tests.",
+    text: "ESP32 and MAX30102 heart-rate / SpO2 monitor with 100 Hz hardware-timer sampling, two-stage median-mean filtering, dynamic-threshold peak detection, Beer-Lambert SpO2 fitting, and three output modes (serial CSV, WiFi SSE dashboard, BLE GATT).",
     mark: "VP",
+    href: "https://github.com/cyhkbl/VitalPulse",
   },
   {
     title: "MIT-BIH ECG Signal Processing",
     subtitle: "ECG pipeline and arrhythmia analysis",
-    text: "Implemented Butterworth band-pass denoising, R-peak detection, heart-rate calculation, arrhythmia recognition and quantitative evaluation against expert annotations.",
+    text: "End-to-end ECG pipeline on the MIT-BIH arrhythmia database: Butterworth band-pass denoising, R-peak detection, heart-rate calculation, arrhythmia recognition, and quantitative evaluation against expert annotations.",
     mark: "ECG",
+    href: "https://github.com/cyhkbl/ECG-signal-processing",
   },
   {
     title: "Meridian",
     subtitle: "A-share broker matching engine",
-    text: "A production-style broker engine with FIFO price-time matching, FIX 4.4 gateway, Chinese market rules, Risk DSL, TWAP/VWAP slicing and event-sourced audit trails.",
+    text: "A production-style broker engine with FIFO price-time matching (O(log n) insert, 114K OPS), FIX 4.4 gateway, A-share rules (±10%/±20%/±5% limits, T+1, call auction, fees), Risk DSL compiler, TWAP/VWAP slicing and event-sourced audit trails.",
     mark: "MKT",
+    href: "https://github.com/cyhkbl/Meridian",
   },
   {
     title: "RoverMind",
     subtitle: "ROS2 embodied-intelligence platform",
-    text: "ROS2 Humble and Gazebo Ignition robot platform with differential drive, LiDAR avoidance, odometry navigation, action primitives and LLM-based task planning.",
+    text: "ROS2 Humble and Gazebo Ignition robot platform with differential-drive URDF, LiDAR avoidance, closed-loop odometry navigation, five action primitives, and Claude-API intent parsing that turns natural language into action sequences.",
     mark: "ROS",
+    href: "https://github.com/cyhkbl/RoverMind",
   },
   {
     title: "MedDistill",
     subtitle: "Medical textbook distillation and RAG",
-    text: "Condenses medical textbooks into core knowledge graphs, supports multi-format parsing, semantic alignment, hybrid retrieval and citation-grounded QA.",
+    text: "Condenses medical textbooks to about 30% of their core knowledge and builds a concept graph (prerequisite / contains / parallel / applied), with cross-textbook alignment and hybrid vector + BM25 retrieval with citation grounding.",
     mark: "RAG",
+    href: "https://github.com/cyhkbl/MedDistill",
   },
   {
     title: "TechPolicyBoard",
     subtitle: "Technology-policy intelligence dashboard",
-    text: "Interactive policy research dashboard with timelines, industrial-chain views, market lag analysis and agent-guided exploration.",
+    text: "Interactive policy research dashboard covering technology scouting, policy tracking, industrial chains and market trends: SVG force graph, 2020-2026 policy timeline, lag analysis and agent-guided exploration.",
     mark: "TPB",
+    href: "https://github.com/cyhkbl/TechPolicyBoard",
   },
   {
     title: "ZJU Mathematical Modeling",
     subtitle: "Zhejiang Super League grouping",
-    text: "Optimized grouping, lottery, venue selection and competition formats using CP-SAT, simulated annealing, Monte Carlo and Bradley-Terry modeling.",
+    text: "Grouping and format design for 64 teams: CP-SAT plus simulated annealing with no soft-constraint violations, stratified lottery validated by 10,000 Monte Carlo runs and a chi-square test, venue siting (129.2 km mean distance) and Bradley-Terry format comparison.",
     mark: "MM",
+    href: "https://github.com/cyhkbl/zju-mathmodel-2026",
   },
   {
     title: "Shell Market Protocol",
     subtitle: "P2P multi-agent service auction network",
-    text: "Built sealed reverse auctions, global reputation ledger, clearing protocol, dispute resolution and SSE market feeds for AgentNetwork.",
+    text: "Sealed reverse auctions, a global reputation ledger (win +1 / loss -2), append-only clearing ledger, dispute resolution and SSE market feeds, shipped as eight protocol services and thirteen daemons for AgentNetwork.",
     mark: "SMP",
+    href: "https://github.com/cyhkbl/anet-content-intelligence",
   },
   {
     title: "Market / Announcement Data Pipeline",
     subtitle: "AkShare and Streamlit",
-    text: "A data pipeline for market collection, quality checks, indicator computation and lightweight dashboards.",
+    text: "AkShare-based market data collection with quality checks, indicator computation and a Streamlit dashboard for browsing results.",
     mark: "DATA",
+    href: "https://github.com/cyhkbl/MVP",
   },
 ];
 
 const awards = [
+  { date: "2026.10", title: "Zhejiang Provincial Government Scholarship", org: "Top 5% in the province" },
+  { date: "2026.10", title: "FLTRP Cup · Understanding Contemporary China — Zhejiang Provincial English Contest, Gold Award", org: "Four-New track, first place" },
+  { date: "2026.10", title: "Zhejiang University Second-Class Scholarship", org: "Top 8%" },
+  { date: "2026.10", title: "Zheke Song Hackathon, Huawei Track — Third Prize", org: "Industry competition" },
+  { date: "2026.06", title: "Zhejiang Provincial College Mathematics Competition (Engineering), Third Prize", org: "Provincial competition" },
   { date: "2026.06", title: "Zhejiang University Outstanding League Member", org: "University-level honor" },
-  { date: "2026.06", title: "Qiushi College Public Welfare Star", org: "Volunteer-service honor" },
-  { date: "2025.05", title: "ZJU AI Full-stack Hackathon, 6th Place", org: "AI engineering competition" },
+  { date: "2026.06", title: "Qiushi College \"Innovation Star\"", org: "Research honor" },
+  { date: "2026.06", title: "Qiushi College \"Public Welfare Star\"", org: "Volunteer-service honor" },
+  { date: "2026.05", title: "ZJU AI Full-stack Hackathon, 6th Place", org: "AI engineering competition" },
   { date: "2025.11", title: "HPCWEEK Freshman Award", org: "The 1st Zhejiang University High Performance Computing Contest" },
   { date: "2024.04", title: "Zhejiang Provincial Chemistry Olympiad Preliminary, Third Prize", org: "High-school chemistry competition" },
   { date: "2023.11", title: "37th Chinese Chemistry Olympiad Preliminary, Third Prize", org: "High-school chemistry competition" },
@@ -135,15 +166,38 @@ const awards = [
 const activityGroups = [
   {
     title: "Student Work",
-    items: ["Lantian College Party Member Quality Development Center", "Qizhen Interdisciplinary Innovation Lab, software team"],
+    items: [
+      "Lantian College Party Member Quality Development Center",
+      "Qizhen Interdisciplinary Innovation Lab, software team",
+      "College of Biomedical Engineering and Instrument Science student union",
+      "Student Financial Aid Service Center, Office of Student Affairs",
+    ],
   },
   {
     title: "Service and Practice",
-    items: ["80+ hours of volunteer service", "2025-2026 Zhejiang University social-practice program"],
+    items: [
+      "90+ hours of volunteer service",
+      "2026-2027 \"Mission and Responsibility\" social practice (2026.07)",
+      "2025-2026 \"Mission and Responsibility\" social practice (2026.02)",
+    ],
+  },
+  {
+    title: "Campus Activities",
+    items: [
+      "Qiushi College research initiation camp (2026.01 - 2026.06)",
+      "SQTP project on anxiety coping and psychological resilience via the CARE model (2025.09 - 2026.06)",
+      "ZJU Hackathon, spring (2026.05)",
+      "ZJU Hackathon, autumn (2026.10)",
+    ],
   },
   {
     title: "Community Activities",
-    items: ["FLUX NanKe Hackathon S2", "2026 ROS Spring School", "SGLang engineering practice", "Trae Friends Vibe Coding"],
+    items: [
+      "FLUX NanKe Hackathon S2 (2026.05)",
+      "China Cloud Valley embodied-AI camp / 2026 ROS Spring School (2026.04)",
+      "SGLang: engineering practices for LLM inference (2025.12)",
+      "Trae Friends Vibe Coding (2025.11)",
+    ],
   },
 ];
 
@@ -152,27 +206,43 @@ const interests = [
   "Brain-computer interfaces",
   "Physiological signal foundation models",
   "Self-supervised pretraining",
-  "Embodied intelligence",
-  "Medical imaging AI",
+  "Deep learning for multi-channel biosignals",
+  "Magnetic resonance and brain science",
+  "Embodied intelligence and robot control",
 ];
 
-const techStack = [
-  "Python",
-  "C/C++",
-  "TypeScript",
-  "PyTorch",
-  "FastAPI",
-  "SQLAlchemy 2.0",
-  "React",
-  "ROS2 Humble",
-  "MNE-Python",
-  "Google OR-Tools",
-  "Docker",
-  "Kafka",
-  "Redis",
-  "Linux",
-  "Git",
-  "LaTeX",
+const stackGroups = [
+  { label: "Languages", items: ["Python", "C/C++", "TypeScript"] },
+  {
+    label: "Web and Backend",
+    items: ["FastAPI", "SQLAlchemy 2.0", "Pydantic V2", "React 18", "Vite", "Tailwind CSS"],
+  },
+  {
+    label: "Signals and Scientific Computing",
+    items: ["NumPy", "SciPy", "MNE-Python", "wfdb", "Google OR-Tools"],
+  },
+  {
+    label: "Deep Learning and NLP",
+    items: ["PyTorch", "RAG (vector + BM25 + RRF)", "Knowledge graphs", "BGE embeddings", "Weights & Biases", "HuggingFace Hub"],
+  },
+  {
+    label: "Data and Visualization",
+    items: ["Pandas", "Matplotlib", "Seaborn", "ECharts", "D3.js", "Recharts", "Folium", "Streamlit"],
+  },
+  {
+    label: "Systems and Infrastructure",
+    items: ["Kafka", "Redis", "Docker Compose", "Prometheus", "structlog", "Linux", "Git"],
+  },
+  {
+    label: "Embedded and Robotics",
+    items: ["ESP32 / PlatformIO", "ROS2 Humble", "Gazebo Ignition", "I2C / UART / BLE", "CMake / colcon"],
+  },
+  {
+    label: "Finance and Drug Design",
+    items: ["FIX 4.4", "Matching engines", "Risk DSL", "TWAP / VWAP", "Schrödinger Maestro (Glide)"],
+  },
+  { label: "Testing and Tools", items: ["pytest", "Hypothesis", "LaTeX", "Claude Code", "OpenAI Codex"] },
+  { label: "English", items: ["CET-4 636", "CET-6 603"] },
 ];
 
 const reveal = {
@@ -228,7 +298,11 @@ function ProjectList() {
           </div>
           <div className="scholar-project-body">
             <p className="scholar-project-subtitle">{project.subtitle}</p>
-            <h3>{project.title}</h3>
+            <h3>
+              <a href={project.href} target="_blank" rel="noopener noreferrer">
+                {project.title}
+              </a>
+            </h3>
             <p>{project.text}</p>
           </div>
         </article>
@@ -784,6 +858,16 @@ export default function ScholarAcademicContent() {
           margin: 9px 0 0;
         }
 
+        .scholar-project h3 a {
+          color: var(--scholar-ink);
+          border-bottom: 0;
+        }
+
+        .scholar-project h3 a:hover {
+          color: var(--scholar-accent-ink);
+          border-bottom-color: var(--scholar-accent);
+        }
+
         .scholar-awards {
           display: grid;
         }
@@ -808,7 +892,7 @@ export default function ScholarAcademicContent() {
 
         .scholar-activity-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 22px;
         }
 
@@ -868,6 +952,20 @@ export default function ScholarAcademicContent() {
           color: var(--scholar-ink-3);
           font-family: "Fira Mono", ui-monospace, SFMono-Regular, monospace;
           font-size: 12px;
+        }
+
+        .scholar-stack-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px 26px;
+        }
+
+        .scholar-stack-sub {
+          margin: 0 0 9px;
+          color: var(--scholar-ink-2);
+          font-family: "Fira Mono", ui-monospace, SFMono-Regular, monospace;
+          font-size: 12px;
+          font-weight: 600;
         }
 
         .scholar-footer {
@@ -953,7 +1051,8 @@ export default function ScholarAcademicContent() {
           }
 
           .scholar-stats,
-          .scholar-activity-grid {
+          .scholar-activity-grid,
+          .scholar-stack-grid {
             grid-template-columns: 1fr;
           }
 
@@ -1108,7 +1207,14 @@ export default function ScholarAcademicContent() {
               </div>
               <div className="scholar-stack-block">
                 <p className="scholar-stack-label">Technical Stack</p>
-                <TagGroup items={techStack} />
+                <div className="scholar-stack-grid">
+                  {stackGroups.map((group) => (
+                    <div key={group.label}>
+                      <p className="scholar-stack-sub">{group.label}</p>
+                      <TagGroup items={group.items} />
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </section>
