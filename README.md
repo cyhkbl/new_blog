@@ -398,3 +398,24 @@ PUT /accounts/<account_id>/cfd_tunnel/<tunnel_id>/configurations
 | `proxy.cyhkbl.qzz.io` | `http://localhost:10000`（本机 xray） |
 
 `proxy2.cyhkbl.qzz.io` 走的是另一条隧道 `fb68c832-…`（跑在 Ubuntu 上，同样是 xray 的 10000 端口）。
+
+---
+
+## 十四、随记（/musings）
+
+随记页面读取 \~/new_blog/frontend/content/musings/\ 下的 \.md\ 文件（动态渲染，新增或修改后刷新页面即生效，无需重建）。
+
+文件格式示例：
+
+\\\markdown
+---
+date: 2026-12-03
+---
+
+# 可选标题
+
+正文内容，支持标准 Markdown 语法与图片 \![描述](/images/xxx.jpg)\。
+\\\
+
+- 默认按 \date\ 从新到旧排序（页面呈现时按第 1、2、3 列、第二行 1、2、3 列顺序瀑布流排布）。
+- 右下角显示日期自动格式化为 \YYYY.MM.DD\；如果不写 \date\，默认取文件修改日期（北京时间）。

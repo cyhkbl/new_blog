@@ -4,6 +4,7 @@ export const siteConfig = {
   navItems: [
     { href: "/", label: "首页" },
     { href: "/articles", label: "文章" },
+    { href: "/musings", label: "随记" },
     // 2026-11-29 应要求临时隐藏「关于我」入口（/about 页面与数据都保留），2026-12-30 恢复：取消下面这行注释即可
     // { href: "/about", label: "关于我" },
     { href: "/sites", label: "我的其它站点" },

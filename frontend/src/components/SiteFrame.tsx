@@ -7,7 +7,9 @@ import Navbar from "@/components/Navbar";
 
 const bgMap: Record<string, string> = {
   "/articles": "/images/article_wallpaper.png",
+  "/musings": "/images/musings_wallpaper.jpg",
   "/sites": "/images/links_wallpaper.png",
+  "/tools": "/images/tools_wallpaper.jpg",
   "/social": "/images/linktree-wallpaper.jpg",
 };
 
